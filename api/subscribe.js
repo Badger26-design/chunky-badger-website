@@ -5,11 +5,17 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const { email, name } = req.body;
+    const { email, name, group } = req.body;
 
     if (!email) {
         return res.status(400).json({ error: 'Email is required' });
     }
+
+    // Named groups a form may ask to join. Unknown names are ignored.
+    const GROUPS = {
+        christmas: '205601959190725900' // MailerLite group "Christmas Pack 2026"
+    };
+    const groupIds = GROUPS[group] ? [GROUPS[group]] : [];
 
     const apiKey = process.env.MAILERLITE_API_KEY;
 
@@ -23,7 +29,7 @@ export default async function handler(req, res) {
         fields: {
             name: name || ''
         },
-        groups: [] // Add Group ID here if needed
+        groups: groupIds
     });
 
     const options = {
