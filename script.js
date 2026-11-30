@@ -71,6 +71,18 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (error) {
                 console.error('Signup error:', error);
 
+                // Christmas pack: never block the download on a sign-up failure
+                const xmasSuccess = document.getElementById('xmas-success');
+                if (xmasSuccess) {
+                    xmasSuccess.querySelector('strong').innerText = 'Here you go! 🦡';
+                    const msg = document.getElementById('xmas-msg');
+                    if (msg) msg.innerText = 'Your pack is ready to download below.';
+                    xmasSuccess.classList.add('show');
+                    button.innerText = "We couldn't add your email just now, but here's your pack";
+                    if (window.gtag) gtag('event', 'christmas_pack_signup_failed');
+                    return;
+                }
+
                 // Show specific error message on button
                 button.innerText = error.message || 'Error. Check console.';
 

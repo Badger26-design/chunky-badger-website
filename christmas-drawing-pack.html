@@ -86,7 +86,7 @@
         .xmas-books h2 { color: #FFBC42; }
         .xmas-book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
         .xmas-book { background: rgba(255, 255, 255, .08); border-radius: 18px; padding: 22px; text-align: center; }
-        .xmas-book img { width: 70%; height: auto; }
+        .xmas-book img { width: 70%; height: auto; display: block; margin: 0 auto; }
         .xmas-book h3 { font-weight: 900; margin: 12px 0 4px; }
         @media (max-width: 860px) {
             .xmas-grid, .xmas-book-row { grid-template-columns: 1fr; }
@@ -148,7 +148,7 @@
                                 See our <a href="privacy-policy.html">privacy policy</a>.</span></label>
                         <button type="submit" class="btn btn-primary">Send me the Christmas pack</button>
                         <div class="xmas-success" id="xmas-success" role="status">
-                            <strong>You're in! 🦡</strong> Your pack is ready to download. Check your inbox for a copy too.
+                            <strong>You're in! 🦡</strong> <span id="xmas-msg">Your pack is ready to download. Check your inbox for a copy too.</span>
                             <br><a class="btn btn-warning btn-sm" id="xmas-download"
                                 href="downloads/chunky-badger-christmas-drawing-pack.pdf" target="_blank" rel="noopener">Download the pack (PDF)</a>
                         </div>
