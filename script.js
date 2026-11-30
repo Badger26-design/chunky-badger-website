@@ -12,6 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const email = emailInput.value;
             const name = nameInput.value;
+            const group = signupForm.dataset.group || undefined;
+            const consent = document.getElementById('consent');
+
+            if (consent && !consent.checked) {
+                button.innerText = 'Please tick the box to continue';
+                setTimeout(() => { button.innerText = originalButtonText; }, 3000);
+                return;
+            }
+            if (!email || !emailInput.checkValidity()) {
+                button.innerText = 'Please enter a valid email';
+                setTimeout(() => { button.innerText = originalButtonText; }, 3000);
+                return;
+            }
 
             // Simple loading state
             button.innerText = 'Sending...';
@@ -23,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ email, name })
+                    body: JSON.stringify({ email, name, group })
                 });
 
                 // Check for HTTP errors first (e.g. 404, 500)
@@ -47,6 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.innerText = 'Success! Welcome to the club!';
                 button.classList.add('btn-success');
                 signupForm.reset();
+
+                const success = document.getElementById('xmas-success');
+                if (success) {
+                    success.classList.add('show');
+                    button.innerText = 'Done! Your pack is ready below';
+                    if (window.gtag) gtag('event', 'christmas_pack_signup');
+                }
 
             } catch (error) {
                 console.error('Signup error:', error);
