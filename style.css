@@ -1671,3 +1671,13 @@ h6 {
     }
     .hero-book-switch { bottom: 14px; }
 }
+
+/* Hands sit flush with the bottom of the hero on every screen */
+.hero-section { padding-bottom: 0; }
+.hero-image-container { align-self: end; padding-bottom: 0; margin-bottom: 0; }
+.hero-books .hero-book { margin-bottom: 0; display: block; }
+@media (max-width: 960px) {
+    .hero-section { padding-bottom: 0; }
+    .hero-image-container { padding-bottom: 0; }
+    .hero-character { margin-bottom: 0; }
+}
