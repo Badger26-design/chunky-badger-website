@@ -189,7 +189,7 @@
 
 @media (max-width: 860px) {
     .xmas-pack-grid { grid-template-columns: 1fr; }
-    .xmas-cast { min-height: 280px; order: -1; }
+    .xmas-cast { order: -1; width: 100%; max-width: 420px; min-height: 0; aspect-ratio: 1 / 0.85; margin: 0 auto; }
     .xmas-form { max-width: none; }
 }
 

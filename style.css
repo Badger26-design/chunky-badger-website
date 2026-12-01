@@ -1650,3 +1650,24 @@ h6 {
 @media (max-width: 420px) {
     .hero-cta .btn { width: 100%; text-align: center; }
 }
+
+/* Hero on phones and tablets: no sticky overlap, book fully in view */
+@media (max-width: 960px) {
+    .hero-section {
+        position: relative;
+        min-height: 0;
+        padding-bottom: 28px;
+    }
+    .hero-grid { gap: 28px; }
+    .hero-image-container {
+        min-height: 0;
+        padding-bottom: 8px;
+    }
+    .hero-character {
+        height: auto;
+        max-height: 52vh;
+        width: min(88vw, 420px);
+        margin-bottom: 0;
+    }
+    .hero-book-switch { bottom: 14px; }
+}
