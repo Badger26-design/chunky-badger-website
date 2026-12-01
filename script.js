@@ -183,6 +183,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Hero book carousel: crossfade British / African Animals
+    const heroBooks = document.querySelectorAll('.hero-books .hero-book');
+    const heroTabs = document.querySelectorAll('.hero-book-tab');
+    if (heroBooks.length > 1) {
+        let current = 0;
+        const show = (i) => {
+            current = i;
+            heroBooks.forEach((img, n) => img.classList.toggle('is-active', n === i));
+            heroTabs.forEach((tab, n) => {
+                tab.classList.toggle('is-active', n === i);
+                tab.setAttribute('aria-selected', n === i ? 'true' : 'false');
+            });
+        };
+        let timer = null;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const start = () => {
+            if (reduce || timer) return;
+            timer = setInterval(() => show((current + 1) % heroBooks.length), 5000);
+        };
+        const stop = () => { clearInterval(timer); timer = null; };
+        heroTabs.forEach((tab, n) => tab.addEventListener('click', () => { show(n); stop(); start(); }));
+        const area = document.querySelector('.hero-image-container');
+        if (area) {
+            area.addEventListener('mouseenter', stop);
+            area.addEventListener('mouseleave', start);
+            area.addEventListener('focusin', stop);
+            area.addEventListener('focusout', start);
+        }
+        start();
+    }
+
     // --- Dynamic Our Books Central Catalog Data & Renderer ---
     const BOOKS_DATA = [
         {

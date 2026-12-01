@@ -29,7 +29,7 @@
     <meta property="og:description"
         content="Learn to draw with Chunky Badger's step-by-step guides. Screen-free fun for kids ages 4-9. Our 6 Simple Steps method makes drawing easy and fun!">
     <meta property="og:image"
-        content="https://www.chunkybadger.com/Pictures/Figma/Images/Our%20Books/British-Animals-Mock-flying-lo-res.png">
+        content="https://www.chunkybadger.com/Pictures/chunky-badger-books-share.jpg">
     <meta property="og:site_name" content="Chunky Badger">
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
     <meta name="twitter:description"
         content="Learn to draw with Chunky Badger's step-by-step guides. Screen-free fun for kids ages 4-9. Our 6 Simple Steps method makes drawing easy and fun!">
     <meta name="twitter:image"
-        content="https://www.chunkybadger.com/Pictures/Figma/Images/Our%20Books/British-Animals-Mock-flying-lo-res.png">
+        content="https://www.chunkybadger.com/Pictures/chunky-badger-books-share.jpg">
     <link rel="stylesheet" href="style.css?v=mobile-fix-2">
     <!-- XMAS-START -->
     <link rel="stylesheet" href="christmas.css">
@@ -106,7 +106,7 @@
         "@type": "Product",
         "name": "Learn to Draw: British Animals",
         "description": "A step-by-step drawing guide for kids ages 4-9 featuring British animals. Each animal is broken down into 6 simple visual steps.",
-        "image": "https://www.chunkybadger.com/Pictures/Figma/Images/Our%20Books/British-Animals-Mock-flying-lo-res.png",
+        "image": "https://www.chunkybadger.com/Pictures/Mockups/UK/Cover/british-animals-cover-mockup.png",
         "brand": {
             "@type": "Brand",
             "name": "Chunky Badger"
@@ -184,8 +184,19 @@
                     </div>
                 </div>
                 <div class="hero-image-container reveal delay-200">
-                    <img src="Pictures/Figma/Images/Header/hands/chunky-badger-how-to-draw-books-hand-hero.png"
-                        alt="Hand holding Chunky Badger book" id="hero-hand-image" class="hero-character">
+                    <!-- Hero book carousel: both books, crossfading -->
+                    <div class="hero-books" id="hero-hand-image" aria-roledescription="carousel" aria-label="Our books">
+                        <img src="Pictures/Figma/Images/Header/hands/chunky-badger-how-to-draw-books-hand-hero.png"
+                            alt="Hands holding Learn to Draw: British Animals by Chunky Badger"
+                            class="hero-character hero-book is-active" data-book="0">
+                        <img src="Pictures/Figma/Images/Header/hands/chunky-badger-african-animals-hand-hero.png"
+                            alt="Hands holding Learn to Draw: African Animals by Chunky Badger"
+                            class="hero-character hero-book" data-book="1" loading="lazy">
+                    </div>
+                    <div class="hero-book-switch" role="tablist" aria-label="Choose a book">
+                        <button type="button" class="hero-book-tab is-active" role="tab" aria-selected="true" data-book="0">British Animals</button>
+                        <button type="button" class="hero-book-tab" role="tab" aria-selected="false" data-book="1">African Animals</button>
+                    </div>
                 </div>
             </div>
         </section>
